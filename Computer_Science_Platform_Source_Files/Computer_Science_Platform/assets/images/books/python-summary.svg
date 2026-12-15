@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="غلاف توضيحي لكتاب PYTHON">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#397FC1"/><stop offset="1" stop-color="#17243b"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#fff" opacity=".13"/></pattern></defs>
+<rect width="640" height="360" rx="26" fill="url(#bg)"/><rect width="640" height="360" rx="26" fill="url(#dots)"/>
+<circle cx="545" cy="35" r="125" fill="#fff" opacity=".055"/><circle cx="70" cy="330" r="150" fill="#fff" opacity=".045"/>
+<g transform="translate(0 0)"><g fill="none" stroke="white" stroke-width="14" stroke-linecap="round"><path d="M365 130h95q28 0 28 28v18q0 28-28 28h-53q-28 0-28 28v10"/><path d="M495 220h-95q-28 0-28-28v-18q0-28 28-28h53q28 0 28-28v-10"/></g><g fill="white"><circle cx="400" cy="142" r="7"/><circle cx="460" cy="218" r="7"/></g></g>
+<path d="M48 58h72" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<text x="48" y="137" fill="#fff" font-size="18" font-family="Cairo,Arial,sans-serif" font-weight="700">COMPUTER SCIENCE LIBRARY</text>
+<text x="48" y="207" fill="#fff" font-size="45" font-family="Arial,sans-serif" font-weight="900">PYTHON</text>
+<text x="50" y="250" fill="#fff" font-size="18" font-family="Cairo,Arial,sans-serif" opacity=".86">PROGRAMMING LANGUAGES</text>
+<rect x="48" y="286" width="92" height="30" rx="15" fill="#fff" opacity=".18"/><text x="94" y="306" fill="#fff" font-size="13" text-anchor="middle" font-family="Arial" font-weight="700">PDF BOOK</text>
+</svg>

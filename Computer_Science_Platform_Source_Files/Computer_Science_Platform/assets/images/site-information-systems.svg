@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="INFORMATION SYSTEMS">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1e3a8a"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="540" rx="34" fill="url(#bg)"/><circle cx="770" cy="90" r="245" fill="url(#glow)"/><circle cx="130" cy="470" r="190" fill="url(#glow)"/><path d="M0 430Q280 350 490 460T960 420V540H0Z" fill="#06122d" opacity=".16"/>
+<g fill="none" stroke="#fff" stroke-width="6"><rect x="390" y="105" width="180" height="80" rx="17"/><rect x="275" y="300" width="180" height="80" rx="17"/><rect x="505" y="300" width="180" height="80" rx="17"/><path d="M480 185v55M365 300v-25h230v25"/></g><g fill="#fff"><circle cx="480" cy="145" r="12"/><circle cx="365" cy="340" r="12"/><circle cx="595" cy="340" r="12"/></g>
+<text x="480" y="490" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="800" letter-spacing="5" fill="#fff" opacity=".95">INFORMATION SYSTEMS</text>
+</svg>

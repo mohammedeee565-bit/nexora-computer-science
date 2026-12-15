@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#5b5ce2" />
+  <meta name="description" content="منصة الحاسب الآلي - مكتبة تعليمية رقمية للملفات والفيديوهات والاختبارات والمشروعات." />
+  <title>منصة الحاسب الآلي | المكتبة التعليمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- مكتبة الأيقونات المستخدمة في أزرار المنصة وبطاقاتها. -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <!-- طبقة الخلفية العصبية؛ موضوعة خلف عناصر الواجهة ولا تعيق النقر. -->
+  <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <!-- القائمة الجانبية وروابط التنقل بين أقسام المنصة. -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark"><i data-lucide="cpu"></i><span class="brand-orbit"></span></div>
+        <div class="brand-copy">
+          <strong>منصة الحاسب الآلي</strong>
+          <span>المكتبة التعليمية الرقمية</span>
+        </div>
+        <button class="icon-button sidebar-collapse-button" id="sidebarCollapseButton" aria-label="طي القائمة الجانبية" aria-pressed="false" title="طي القائمة الجانبية"><i data-lucide="panel-right-close"></i></button>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="إغلاق القائمة"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="sidebar-label">القائمة الرئيسية</div>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-link active" data-page="home" title="الرئيسية"><i data-lucide="layout-dashboard"></i><span>الرئيسية</span><b class="nav-dot"></b></button>
+        <button class="nav-link" data-page="files" title="الملفات التعليمية"><i data-lucide="folder-open"></i><span>الملفات التعليمية</span><em id="navFilesCount">0</em></button>
+        <button class="nav-link" data-page="videos" title="الفيديوهات"><i data-lucide="play-square"></i><span>الفيديوهات</span><em id="navVideosCount">0</em></button>
+        <button class="nav-link" data-page="assessments" title="الاختبارات والتقييم"><i data-lucide="clipboard-check"></i><span>الاختبارات والتقييم</span><em id="navAssessmentsCount">0</em></button>
+        <button class="nav-link" data-page="library" title="الروابط والمشروعات"><i data-lucide="network"></i><span>الروابط والمشروعات</span><em id="navLinksCount">0</em></button>
+      </nav>
+
+      <div class="sidebar-label sidebar-label-spaced">التفضيلات</div>
+      <nav class="main-nav">
+        <button class="nav-link" data-page="settings" title="الإعدادات والمظهر"><i data-lucide="sliders-horizontal"></i><span>الإعدادات والمظهر</span></button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-mini-card">
+        <div class="mini-card-icon"><i data-lucide="sparkles"></i></div>
+        <strong>مساحة تعلمك تبدأ هنا</strong>
+        <p>اجمع ملفاتك ومحاضراتك ومشروعاتك في مكان واحد.</p>
+        <button id="goToLibrary" class="mini-card-link">استكشف المكتبة <i data-lucide="arrow-left"></i></button>
+      </div>
+      <div class="sidebar-footer">
+        <span class="online-indicator"></span>
+        <span>منصة تعليمية</span>
+        <span class="version-tag">v1.0</span>
+      </div>
+    </aside>
+
+    <!-- مساحة العمل الرئيسية وتشمل الشريط العلوي والصفحات. -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar" title="القائمة"><i data-lucide="menu"></i></button>
+          <div class="breadcrumb"><span>منصة الحاسب الآلي</span><i data-lucide="chevron-left"></i><strong id="currentPageTitle">الرئيسية</strong></div>
+        </div>
+        <div class="topbar-left">
+          <label class="search-box" for="globalSearch">
+            <i data-lucide="search"></i>
+            <input id="globalSearch" type="search" placeholder="ابحث عن ملف، فيديو، اختبار..." autocomplete="off" />
+            <kbd>Ctrl K</kbd>
+          </label>
+          <button class="icon-button theme-quick-button" id="quickThemeToggle" title="تبديل الوضع"><i data-lucide="moon"></i></button>
+          <div class="profile-chip">
+            <div class="profile-avatar"><i data-lucide="graduation-cap"></i></div>
+            <div class="profile-text"><strong>المكتبة التعليمية</strong><span>مساحة الحاسب الآلي</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content" id="pageContent" tabindex="-1">
+        <!-- الرئيسية: الترحيب والإحصائيات وأحدث المحتويات. -->
+        <section class="page-section active" id="page-home" aria-labelledby="homeHeading">
+          <div class="welcome-hero">
+            <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+            <div class="hero-content">
+              <div class="eyebrow"><span class="eyebrow-pulse"></span> بوابتك إلى المعرفة الرقمية</div>
+              <h1 id="homeHeading">كل موارد الحاسب الآلي،<br><span>في مكان واحد.</span></h1>
+              <p>مساحة تعليمية منظمة تجمع المحاضرات والعروض التقديمية والملخصات والفيديوهات والاختبارات، لتصل إلى ما تحتاجه بسهولة.</p>
+              <div class="hero-actions">
+                <button class="primary-button" data-go="files"><i data-lucide="folder-open"></i> تصفح الملفات</button>
+                <button class="ghost-button" data-go="videos"><i data-lucide="circle-play"></i> مشاهدة الفيديوهات</button>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="visual-grid"></div>
+              <div class="floating-chip chip-code"><i data-lucide="code-2"></i><span>Code & Logic</span></div>
+              <div class="floating-chip chip-pdf"><svg class="pdf-custom-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 3h18l10 10v29a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" fill="#fff" stroke="#d83b45" stroke-width="2.5"/><path d="M29 3v10h10" fill="#fbdadd" stroke="#d83b45" stroke-width="2.5"/><path d="M8 24h31v13H8z" fill="#d83b45"/><text x="23.5" y="33.5" text-anchor="middle" font-size="9" font-weight="900" font-family="Arial,sans-serif" fill="#fff">PDF</text></svg><span>PDF Library</span></div>
+              <div class="floating-chip chip-video"><i data-lucide="play-circle"></i><span>Learning Videos</span></div>
+              <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+              <div class="core-cpu"><div class="cpu-inner"><i data-lucide="cpu"></i><span>CS</span></div><i class="cpu-pin pin-a"></i><i class="cpu-pin pin-b"></i><i class="cpu-pin pin-c"></i><i class="cpu-pin pin-d"></i></div>
+              <div class="visual-spark spark-a">✦</div><div class="visual-spark spark-b">+</div><div class="visual-spark spark-c">✧</div>
+            </div>
+            <div class="hero-bottom-note"><i data-lucide="shield-check"></i> تعلم منظم • وصول سريع • محتوى متجدد</div>
+          </div>
+
+          <div class="section-heading stats-heading">
+            <div><span class="section-kicker">نظرة عامة</span><h2>مكتبتك التعليمية بالأرقام</h2></div>
+            <span class="live-tag"><span></span> المحتوى المتاح حالياً</span>
+          </div>
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="section-heading content-heading">
+            <div><span class="section-kicker">أضيف حديثاً</span><h2>اكتشف أحدث المحتويات</h2><p>آخر المواد التي تمت إضافتها إلى المكتبة التعليمية.</p></div>
+            <button class="text-button" data-go="files">عرض كل المحتوى <i data-lucide="arrow-left"></i></button>
+          </div>
+          <div class="content-grid" id="recentGrid"></div>
+
+          <div class="section-heading categories-heading">
+            <div><span class="section-kicker">تصفح حسب النوع</span><h2>أقسام المكتبة</h2></div>
+          </div>
+          <div class="category-grid" id="homeCategories"></div>
+        </section>
+
+        <!-- الملفات التعليمية: عروض PowerPoint وملفات Word وPDF. -->
+        <section class="page-section" id="page-files" aria-labelledby="filesHeading">
+          <div class="page-intro-row">
+            <div><span class="section-kicker">مركز المستندات</span><h1 id="filesHeading">الملفات التعليمية</h1><p>كل عروضك التقديمية ومستنداتك وملخصاتك في مكتبة واحدة.</p></div>
+            <div class="intro-icon purple"><i data-lucide="files"></i></div>
+          </div>
+          <div class="filter-tabs" id="fileTabs">
+            <button class="filter-tab active" data-filter="all">كل الملفات <span id="allFilesCount">0</span></button>
+            <button class="filter-tab" data-filter="powerpoint"><i data-lucide="presentation"></i> PowerPoint</button>
+            <button class="filter-tab" data-filter="word"><i data-lucide="file-text"></i> Word</button>
+            <button class="filter-tab" data-filter="pdf"><svg class="pdf-custom-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 3h18l10 10v29a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" fill="#fff" stroke="#d83b45" stroke-width="2.5"/><path d="M29 3v10h10" fill="#fbdadd" stroke="#d83b45" stroke-width="2.5"/><path d="M8 24h31v13H8z" fill="#d83b45"/><text x="23.5" y="33.5" text-anchor="middle" font-size="9" font-weight="900" font-family="Arial,sans-serif" fill="#fff">PDF</text></svg> PDF</button>
+          </div>
+          <div class="section-tools"><div class="results-label" id="filesResultsLabel">كل الملفات التعليمية</div><div class="sort-note"><i data-lucide="arrow-down-wide-narrow"></i> الأحدث أولاً</div></div>
+          <div class="content-grid" id="filesGrid"></div>
+        </section>
+
+        <!-- الفيديوهات: كل العناصر التي تحمل النوع video في content.js. -->
+        <section class="page-section" id="page-videos" aria-labelledby="videosHeading">
+          <div class="page-intro-row">
+            <div><span class="section-kicker">قاعة المشاهدة</span><h1 id="videosHeading">الفيديوهات التعليمية</h1><p>شاهد الشروحات والمحاضرات المرئية من داخل المنصة.</p></div>
+            <div class="intro-icon red"><i data-lucide="clapperboard"></i></div>
+          </div>
+          <div class="video-feature-strip"><div class="video-feature-icon"><i data-lucide="play"></i></div><div><strong>تعلم بالمشاهدة والتطبيق</strong><span>اختر كورساً منظماً أو انتقل إلى الفيديوهات والمحاضرات المنفردة.</span></div><span class="feature-decoration">VIDEO / CLASSROOM</span></div>
+          <!-- تبويبان داخل قسم الفيديوهات: الكورسات والفيديوهات المنفردة. -->
+          <div class="filter-tabs" id="videoModeTabs">
+            <button class="filter-tab active" data-video-mode="courses"><i data-lucide="graduation-cap"></i> الكورسات</button>
+            <button class="filter-tab" data-video-mode="individual"><i data-lucide="video"></i> الفيديوهات المنفردة والمحاضرات</button>
+          </div>
+          <!-- مسارات الكورسات؛ كل كورس يحتفظ بترتيبه ودروسه وصوره. -->
+          <div id="courseCatalogView">
+            <div class="filter-tabs course-track-tabs" id="courseTrackTabs">
+              <button class="filter-tab active" data-course-track="all">كل المسارات</button>
+              <button class="filter-tab" data-course-track="foundation">التأسيس وعلوم الحاسب</button>
+              <button class="filter-tab" data-course-track="web">تطوير الويب</button>
+              <button class="filter-tab" data-course-track="python">Python</button>
+            </div>
+            <div class="section-tools"><div class="results-label" id="videosResultsLabel">الكورسات التعليمية</div><div class="sort-note"><i data-lucide="list-ordered"></i> مرتبة حسب مسار التعلم</div></div>
+            <div class="course-grid" id="coursesGrid" aria-live="polite"></div>
+          </div>
+          <!-- تفاصيل الكورس: تظهر بعد الضغط على بطاقته. -->
+          <div id="courseDetailView" class="course-detail-view" hidden>
+            <button class="course-back-button" id="courseBackButton"><i data-lucide="arrow-right"></i> العودة إلى الكورسات</button>
+            <div id="courseDetailHeader"></div>
+            <div class="section-tools"><div class="results-label" id="courseLessonsLabel">دروس الكورس</div><div class="sort-note"><i data-lucide="play-circle"></i> تشغيل داخل المنصة</div></div>
+            <div class="course-lessons-grid" id="courseLessonsGrid"></div>
+          </div>
+          <!-- تبويب الفيديوهات المنفردة يحتفظ بعناصر content.js الحالية. -->
+          <div id="individualVideosView" hidden>
+            <div class="section-tools"><div class="results-label" id="individualVideosResultsLabel">كل الفيديوهات والمحاضرات</div></div>
+            <div class="content-grid video-grid" id="videosGrid"></div>
+          </div>
+        </section>
+
+        <!-- الاختبارات والتقييم: اختبارات واستبيانات وتقارير. -->
+        <section class="page-section" id="page-assessments" aria-labelledby="assessmentsHeading">
+          <div class="page-intro-row">
+            <div><span class="section-kicker">القياس والتقويم</span><h1 id="assessmentsHeading">الاختبارات والتقييم</h1><p>انتقل بين الاختبارات والاستبيانات والتقارير من مكان واحد.</p></div>
+            <div class="intro-icon teal"><i data-lucide="clipboard-check"></i></div>
+          </div>
+          <div class="assessment-tabs" id="assessmentTabs">
+            <button class="assessment-tab active" data-filter="exam"><span class="assessment-tab-icon exam"><i data-lucide="file-check-2"></i></span><span><strong>الاختبارات</strong><small>تقييم المعرفة</small></span><b id="examCount">0</b></button>
+            <button class="assessment-tab" data-filter="survey"><span class="assessment-tab-icon survey"><i data-lucide="list-checks"></i></span><span><strong>الاستبيانات</strong><small>جمع الآراء</small></span><b id="surveyCount">0</b></button>
+            <button class="assessment-tab" data-filter="report"><span class="assessment-tab-icon report"><i data-lucide="chart-no-axes-combined"></i></span><span><strong>التقارير</strong><small>متابعة النتائج</small></span><b id="reportCount">0</b></button>
+          </div>
+          <div class="section-tools"><div class="results-label" id="assessmentResultsLabel">الاختبارات المتاحة</div></div>
+          <div class="content-grid" id="assessmentsGrid"></div>
+        </section>
+
+        <!-- المكتبة: المواقع والمشروعات والروابط المفيدة. -->
+        <section class="page-section" id="page-library" aria-labelledby="libraryHeading">
+          <div class="page-intro-row">
+            <div><span class="section-kicker">بوابة المصادر</span><h1 id="libraryHeading">الروابط والمشروعات</h1><p>مواقع تعليمية ومشروعات وروابط مفيدة مرتبطة بالحاسب الآلي.</p></div>
+            <div class="intro-icon blue"><i data-lucide="workflow"></i></div>
+          </div>
+          <div class="library-callout"><i data-lucide="info"></i><span>يمكن عرض المواقع التي تسمح بالتضمين داخل المنصة. بعض المواقع قد تمنع فتحها في نافذة داخلية، وستجد حينها رابطاً مباشراً بديلاً.</span></div>
+          <div class="filter-tabs" id="libraryTabs">
+            <button class="filter-tab active" data-filter="all">الكل</button>
+            <button class="filter-tab" data-filter="website">مواقع</button>
+            <button class="filter-tab" data-filter="project">مشروعات</button>
+            <button class="filter-tab" data-filter="link">روابط</button>
+          </div>
+          <div class="content-grid" id="libraryGrid"></div>
+        </section>
+
+        <!-- الإعدادات: اختيار الثيم وتبديل الوضع النهاري والليلي. -->
+        <section class="page-section" id="page-settings" aria-labelledby="settingsHeading">
+          <div class="page-intro-row">
+            <div><span class="section-kicker">خصص مساحة التعلم</span><h1 id="settingsHeading">الإعدادات والمظهر</h1><p>اختر المظهر والألوان المناسبة لك. يتم حفظ اختيارك في هذا المتصفح.</p></div>
+            <div class="intro-icon amber"><i data-lucide="palette"></i></div>
+          </div>
+          <div class="settings-layout">
+            <div class="settings-main-card">
+              <div class="settings-card-heading"><div><h2>مكتبة الألوان والثيمات</h2><p>اختر من أكثر من 70 لوناً لتخصيص هوية المنصة.</p></div><span class="theme-count-badge" id="themeCountBadge">72 ثيم</span></div>
+              <div class="theme-search-row"><label class="theme-search"><i data-lucide="search"></i><input id="themeSearch" type="search" placeholder="ابحث باسم اللون..." /></label><span id="themeResultsCount">72 لوناً</span></div>
+              <div class="theme-grid" id="themeGrid"></div>
+            </div>
+            <div class="settings-side">
+              <div class="settings-side-card">
+                <div class="settings-card-heading compact"><div><h3>وضع العرض</h3><p>اختر الوضع المريح للعين.</p></div><i data-lucide="sun-moon"></i></div>
+                <div class="mode-switch" id="modeSwitch"><button class="mode-option active" data-mode="light"><i data-lucide="sun"></i> فاتح</button><button class="mode-option" data-mode="dark"><i data-lucide="moon"></i> داكن</button></div>
+              </div>
+              <div class="settings-side-card preview-card">
+                <span class="section-kicker">معاينة مباشرة</span><h3>هكذا ستبدو منصتك</h3>
+                <div class="mini-preview" id="miniPreview"><div class="mini-preview-top"><span></span><span></span><span></span></div><div class="mini-preview-body"><div class="mini-preview-side"></div><div class="mini-preview-content"><i data-lucide="cpu"></i><b>مساحة التعلم</b><span></span><span></span><div class="mini-preview-blocks"><i></i><i></i><i></i></div></div></div></div>
+                <button class="outline-button full-width" id="resetSettings"><i data-lucide="rotate-ccw"></i> استعادة الإعدادات الافتراضية</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="main-footer"><span>© 2026 منصة الحاسب الآلي</span><span>صُممت لتنظيم المعرفة وتسهيل الوصول إليها <i data-lucide="heart"></i></span></footer>
+    </main>
+  </div>
+
+  <div class="viewer-overlay" id="viewerOverlay" aria-hidden="true">
+    <!-- نافذة موحدة لمعاينة الملفات والفيديوهات والنماذج. -->
+    <section class="viewer-window" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <header class="viewer-header">
+        <div class="viewer-title-wrap"><div class="viewer-file-icon" id="viewerIcon"><i data-lucide="file"></i></div><div><h2 id="viewerTitle">عرض المحتوى</h2><p id="viewerSubtitle">معاينة داخل المنصة</p></div></div>
+        <div class="viewer-actions"><a class="viewer-action-button" id="viewerOpenExternal" href="#" target="_blank" rel="noopener"><i data-lucide="external-link"></i><span>فتح الرابط</span></a><a class="viewer-action-button" id="viewerDownload" href="#" download><i data-lucide="download"></i><span>تحميل</span></a><button class="icon-button viewer-close" id="viewerClose" aria-label="إغلاق العارض"><i data-lucide="x"></i></button></div>
+      </header>
+      <div class="viewer-body" id="viewerBody"></div>
+      <div class="viewer-footer"><span><i data-lucide="monitor-play"></i> تتم المعاينة داخل منصة الحاسب الآلي</span><span id="viewerTypeLabel">عارض المحتوى</span></div>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ترتيب التحميل: الخلفية ثم البيانات والثيمات ثم العارض ومنطق الواجهة. -->
+  <script src="js/neural-bg.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/course-catalog.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+تعليمات تجميع المنصة بعد تنزيل الملفين:
+
+1) فك ضغط Platform_Core_Files.zip أولاً.
+2) فك ضغط Platform_PowerPoint_Files.zip في نفس المكان الذي فُك فيه الملف الأول.
+3) وافق على دمج المجلدات عند ظهور الرسالة.
+4) شغّل المنصة من ملف: Computer_Science_Platform/تشغيل المنصة.bat
+
+أرشيف العروض يضع ملفات PPTX في المسار الصحيح تلقائياً:
+Computer_Science_Platform/content/powerpoint
